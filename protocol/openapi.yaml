@@ -1,0 +1,16 @@
+openapi: 3.1.0
+info:
+  title: QCS Quantum Transmutation API
+  version: 9.4.1
+  description: A highly formal interface for changing a filename extension.
+servers:
+  - url: https://quantum.invalid.example/v9
+paths:
+  /transmute:
+    post:
+      summary: Negotiate a new file identity
+      responses:
+        "200":
+          description: The extension council has approved the request
+        "418":
+          description: The quantum toaster is busy

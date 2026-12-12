@@ -1,0 +1,26 @@
+apiVersion: mesh.qcs.internal/v9
+kind: QuantumServiceMesh
+metadata:
+  name: pixel-transmutation-mesh
+  namespace: production-ish
+spec:
+  mtls:
+    enabled: true
+    certificateAuthority: imaginary-root-ca
+  routing:
+    strategy: nearest-parallel-universe
+    retries: 9001
+    timeout: 10s
+  services:
+    - name: entropy-orchestrator
+      replicas: 12
+    - name: chromatic-ledger
+      replicas: 4
+    - name: extension-negotiator
+      replicas: 1
+  observability:
+    traceEveryPixelThought: true
+    metrics:
+      - quantum_confidence
+      - extension_promotions_total
+      - unresolved_color_destinies

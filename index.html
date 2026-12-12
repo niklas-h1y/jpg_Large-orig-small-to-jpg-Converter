@@ -18,7 +18,13 @@ body{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",san
 .image-box img{max-width:100%;max-height:calc(100% - 34px);object-fit:contain;border-radius:10px;display:none;box-shadow:0 12px 38px #0008}
 .placeholder{color:#71829e;font-weight:850;letter-spacing:.1em;text-transform:uppercase;line-height:1.8}
 .placeholder small{font-weight:400;font-size:.72rem;letter-spacing:.03em;color:#64748b}
-.status-pill{margin-top:.85rem;font-size:.78rem;color:var(--lime);display:none}
+.status-pill{margin-top:.65rem;font-size:.76rem;color:var(--lime);display:none}
+.progress-wrap{display:none;width:min(440px,88%);margin-top:14px;text-align:left}
+.progress-meta{display:flex;justify-content:space-between;gap:12px;margin-bottom:7px;color:#91a0b8;font:.62rem ui-monospace,monospace;letter-spacing:.04em}
+.progress-meta strong{color:var(--lime);font-weight:700}
+.progress-track{height:7px;border-radius:20px;background:#202b40;border:1px solid #33415d;overflow:hidden;box-shadow:inset 0 1px 3px #0008}
+.progress-fill{height:100%;width:0%;border-radius:20px;background:linear-gradient(90deg,#38bdf8,#a78bfa 55%,#bef264);box-shadow:0 0 14px #a78bfa77;transition:width .12s linear}
+.progress-detail{margin-top:6px;color:#64748b;font:.58rem ui-monospace,monospace}
 .preview-label{position:absolute;left:16px;top:14px;color:#8291ab;font:800 .62rem/1.2 ui-monospace,monospace;letter-spacing:.16em}
 .preview-label:before{content:"";display:inline-block;width:6px;height:6px;background:var(--lime);border-radius:50%;margin:0 8px 1px 0;box-shadow:0 0 10px var(--lime)}
 .controls-row{display:flex;gap:1rem;align-items:stretch}
@@ -55,6 +61,7 @@ svg.nn-svg{width:100%;height:auto;flex:1;min-height:0;max-height:calc(100% - 100
       <span class="placeholder" id="placeholder">IMAGE HERE<br><small>Drop .jpg_large, .jpg_orig, or select a file</small></span>
       <img id="preview" alt="Selected image preview">
       <div class="status-pill" id="statusPill"></div>
+      <div class="progress-wrap" id="progressWrap"><div class="progress-meta"><span id="progressLabel">INITIALIZING PIPELINE</span><strong id="progressPercent">0%</strong></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><div class="progress-detail" id="progressDetail">Allocating chromatic tensor workspace…</div></div>
     </div>
     <div class="controls-row">
       <a id="downloadBtn" class="download-btn" title="Download JPG" aria-label="Download JPG">
@@ -88,6 +95,11 @@ const downloadBtn=document.getElementById('downloadBtn');
 const dropzone=document.getElementById('dropzone');
 const nnSvg=document.getElementById('nnSvg');
 const nnStat=document.getElementById('nnStat');
+const progressWrap=document.getElementById('progressWrap');
+const progressFill=document.getElementById('progressFill');
+const progressPercent=document.getElementById('progressPercent');
+const progressLabel=document.getElementById('progressLabel');
+const progressDetail=document.getElementById('progressDetail');
 const svgNS='http://www.w3.org/2000/svg';
 const layers=[[34,82,130,178,226],[22,62,102,142,182,222,258],[34,82,130,178,226],[82,142,202]];
 const xPos=[12,64,116,168];
@@ -110,28 +122,63 @@ layers.forEach((ys,l)=>ys.forEach(y=>{
 let pulseTimer=null;
 function pulseNeuralNet(){
   if(pulseTimer)clearInterval(pulseTimer);
-  let ticks=0;nnStat.textContent='Transmuting photons · initializing';
+  let ticks=0;nnStat.textContent='High-speed inference · online';
   pulseTimer=setInterval(()=>{
     lines.forEach(line=>line.setAttribute('stroke',Math.random()>.68?'#bef264':'#26324d'));
     circles.forEach(circle=>circle.setAttribute('fill',Math.random()>.48?'#a78bfa':'#1e293b'));
     ticks++;
     nnStat.textContent='Inference pass '+String(ticks).padStart(2,'0')+' · '+(Math.floor(Math.random()*900)+100)+' tensors firing';
-    if(ticks>18){
+    if(ticks>7){
       clearInterval(pulseTimer);pulseTimer=null;
       lines.forEach(line=>line.setAttribute('stroke','#26324d'));
       circles.forEach(circle=>circle.setAttribute('fill','#1e293b'));
       nnStat.innerHTML='Complete · <strong>100% Placebo Confidence</strong>';
     }
-  },110);
+  },65);
+}
+let progressTimer=null;
+let currentOutputName='';
+function runProgress(){
+  if(progressTimer)cancelAnimationFrame(progressTimer);
+  progressWrap.style.display='block';
+  progressFill.style.width='0%';progressPercent.textContent='0%';
+  progressLabel.textContent='INITIALIZING PIPELINE';
+  progressDetail.textContent='Allocating chromatic tensor workspace…';
+  const stages=[
+    {at:0,label:'INPUT ANALYSIS',detail:'Mapping file signature and visual dimensions…'},
+    {at:24,label:'TENSOR ALLOCATION',detail:'Distributing pixel coordinates across inference nodes…'},
+    {at:51,label:'CHROMATIC ALIGNMENT',detail:'Resolving color vectors and spatial relationships…'},
+    {at:78,label:'OUTPUT SYNCHRONIZATION',detail:'Validating target extension and output identity…'},
+    {at:94,label:'FINAL VERIFICATION',detail:'Sealing output manifest and checksum…'}
+  ];
+  const duration=1750,start=performance.now();
+  function frame(now){
+    const t=Math.min(1,(now-start)/duration);
+    const eased=1-Math.pow(1-t,2.25);
+    const value=Math.min(99,Math.floor(eased*100));
+    progressFill.style.width=value+'%';progressPercent.textContent=value+'%';
+    const stage=[...stages].reverse().find(s=>value>=s.at)||stages[0];
+    progressLabel.textContent=stage.label;progressDetail.textContent=stage.detail;
+    if(t<1){progressTimer=requestAnimationFrame(frame)}
+    else{
+      progressFill.style.width='100%';progressPercent.textContent='100%';
+      progressLabel.textContent='PIPELINE COMPLETE';
+      progressDetail.textContent='Output signature verified · all stages passed';
+      statusPill.textContent='✓ Transmuted into '+currentOutputName+' (0 bytes changed)';
+    }
+  }
+  progressTimer=requestAnimationFrame(frame);
 }
 function loadFile(file){
   if(!file)return;
   pulseNeuralNet();
+  runProgress();
   const url=URL.createObjectURL(file);
   preview.src=url;preview.style.display='block';placeholder.style.display='none';
   const outName=file.name.replace(/_(large|orig|small|medium)$/i,'')+'.jpg';
+  currentOutputName=outName;
   downloadBtn.href=url;downloadBtn.download=outName;downloadBtn.classList.add('ready');
-  statusPill.textContent='✓ Transmuted into '+outName+' (0 bytes changed)';
+  statusPill.textContent='✓ Processing '+outName+'…';
   statusPill.style.display='block';
 }
 importBtn.addEventListener('click',()=>fileInput.click());

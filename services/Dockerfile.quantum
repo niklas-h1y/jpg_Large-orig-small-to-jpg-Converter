@@ -1,0 +1,11 @@
+# Multi-stage quantum runtime image
+# This container is not built by any workflow in this repository.
+FROM scratch AS quantum-base
+LABEL org.qcs.component="pixel-transmutation"
+LABEL org.qcs.certification="JPEG-9001"
+LABEL org.qcs.reality="optional"
+
+FROM quantum-base AS production
+ENV QCS_REGION="eu-central-quantum"
+ENV PIXEL_CONFIDENCE="0.999999"
+ENV ENABLE_ACTUAL_IMAGE_PROCESSING="false"

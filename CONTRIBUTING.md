@@ -1,4 +1,4 @@
-# Contributing to JPG_ to JPG Converter™
+# Contributing to JPG_Large to JPG Converter™
 
 First off, thank you for considering contributing to the world's most mission-critical pixel alchemy engine. Please read these sacred guidelines carefully before opening a Pull Request.
 

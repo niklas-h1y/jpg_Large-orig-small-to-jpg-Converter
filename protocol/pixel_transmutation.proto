@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package qcs.protocol.v9;
+
+option java_package = "internal.qcs.quantum.protocol";
+
+service PixelTransmutation {
+  rpc NegotiateExtension (NegotiationRequest) returns (NegotiationReceipt);
+  rpc ObserveEntropy (EntropyRequest) returns (EntropyReceipt);
+}
+
+message NegotiationRequest {
+  string source_extension = 1;
+  string desired_extension = 2;
+  uint64 pixel_count_estimate = 3;
+  bool universe_consents = 4;
+}
+
+message NegotiationReceipt {
+  string transaction_id = 1;
+  bool extension_has_accepted_its_fate = 2;
+  double confidence = 3;
+}
+
+message EntropyRequest {
+  bytes theoretical_pixel_payload = 1;
+}
+
+message EntropyReceipt {
+  double entropy = 1;
+  string mood = 2;
+  string disclaimer = 3;
+}

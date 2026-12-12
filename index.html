@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131b">
+  <title>JPG_Large → JPG Converter™</title>
+  <style>
+    :root{color-scheme:dark;--bg:#10131b;--panel:#191f2c;--line:#30394b;--muted:#9aa6ba;--text:#f4f6fb;--lime:#c8ff6b;--cyan:#78e6dc}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#29354b 0,transparent 55%),var(--bg);color:var(--text);font:16px/1.5 ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center;padding:28px}
+    main{width:min(100%,680px)}.brand{font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;color:var(--lime);font-weight:800}.card{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(24px,5vw,44px);box-shadow:0 24px 80px #0006}
+    h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.04;letter-spacing:-.055em;margin:10px 0 14px}h1 span{color:var(--lime)}.intro{color:var(--muted);max-width:52ch;margin:0 0 28px}
+    .drop{border:1.5px dashed #59667d;border-radius:16px;padding:34px 18px;text-align:center;background:#111722;transition:.2s}.drop.over{border-color:var(--lime);background:#202b22}.drop strong{display:block;font-size:1.08rem}.drop p{margin:6px 0 16px;color:var(--muted);font-size:.9rem}
+    button,.file-button{border:0;border-radius:10px;padding:11px 17px;font:inherit;font-weight:750;cursor:pointer;background:var(--lime);color:#18200e}.file-button{display:inline-block}button:disabled{opacity:.45;cursor:not-allowed}input{display:none}
+    .selected{margin-top:16px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;color:var(--cyan);overflow-wrap:anywhere;font-size:.9rem}
+    .convert{width:100%;margin-top:16px;padding:14px}.status{margin-top:20px;display:none}.status.show{display:block}.status-line{display:flex;justify-content:space-between;color:var(--muted);font-size:.85rem;margin-bottom:9px}.track{height:9px;background:#0d1119;border-radius:99px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--lime));border-radius:99px;transition:width .25s}.result{margin-top:18px;padding:15px;border-radius:12px;background:#202b22;border:1px solid #536a3b;display:none}.result.show{display:block}.result p{margin:0 0 12px}.result button{background:var(--cyan)}
+    .fine{margin:24px 0 0;color:#778398;font-size:.78rem;text-align:center}.fine b{color:#aab5c7}.badge{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:3px 9px;color:var(--muted);font-size:.72rem;margin-left:6px}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+  </style>
+</head>
+<body>
+<main>
+  <div class="brand">Quantum Cloud Blockchain AI™ <span class="badge">v0.0.1-alpha-ish</span></div>
+  <section class="card">
+    <h1>Big file.<br><span>Small extension.</span></h1>
+    <p class="intro">The world's most advanced JPG_Large transmutation interface. Powered by proprietary browser-based vibes and absolutely no actual image processing.</p>
+    <div class="drop" id="drop">
+      <strong>Drop your .jpg_large file here</strong>
+      <p>Or select a file from your device. Please use the big button; it cost us $14 million.</p>
+      <label class="file-button" for="picker">Choose a file</label>
+      <input id="picker" type="file" accept=".jpg_large,.jpg_orig,image/*">
+    </div>
+    <div class="selected" id="selected" aria-live="polite">No file selected. The pixels are standing by.</div>
+    <button class="convert" id="convert" disabled>Initiate sub-atomic conversion →</button>
+    <div class="status" id="status" aria-live="polite">
+      <div class="status-line"><span id="message">Warming up the quantum toaster…</span><span id="percent">0%</span></div>
+      <div class="track"><div class="bar" id="bar"></div></div>
+    </div>
+    <div class="result" id="result" aria-live="polite">
+      <p><strong>✓ Transmutation complete.</strong><br><span id="resultText"></span></p>
+      <button id="download">Download your totally converted JPG</button>
+    </div>
+    <p class="fine"><b>Enterprise-grade disclaimer:</b> This tool does not decode, recompress, or modify image data. It copies your file byte-for-byte and changes the filename extension. That's the whole technology.</p>
+  </section>
+</main>
+<script>
+  const picker=document.getElementById('picker'),drop=document.getElementById('drop'),selected=document.getElementById('selected'),convert=document.getElementById('convert'),status=document.getElementById('status'),message=document.getElementById('message'),percent=document.getElementById('percent'),bar=document.getElementById('bar'),result=document.getElementById('result'),resultText=document.getElementById('resultText'),download=document.getElementById('download');
+  let file=null,outputName='';
+  function choose(f){if(!f)return;file=f;outputName=f.name.replace(/\.(jpg_large|jpg_orig)$/i,'')+'.jpg';selected.textContent='Selected: '+f.name+' ('+(f.size.toLocaleString())+' bytes)';convert.disabled=false;status.classList.remove('show');result.classList.remove('show')}
+  picker.addEventListener('change',()=>choose(picker.files[0]));
+  for(const event of ['dragenter','dragover'])drop.addEventListener(event,e=>{e.preventDefault();drop.classList.add('over')});
+  for(const event of ['dragleave','drop'])drop.addEventListener(event,e=>{e.preventDefault();drop.classList.remove('over')});
+  drop.addEventListener('drop',e=>choose(e.dataTransfer.files[0]));
+  convert.addEventListener('click',async()=>{if(!file)return;convert.disabled=true;result.classList.remove('show');status.classList.add('show');const steps=['Reticulating splines…','Consulting the council of elders…','Polishing pixels…','Negotiating with the file extension…'];const start=Date.now(),duration=10000;while(Date.now()-start<duration){const p=Math.min(99,Math.floor((Date.now()-start)/duration*100));bar.style.width=p+'%';percent.textContent=p+'%';message.textContent=steps[Math.min(steps.length-1,Math.floor(p/26))];await new Promise(r=>setTimeout(r,100))}bar.style.width='100%';percent.textContent='100%';message.textContent='Achieving pixel enlightenment…';resultText.textContent=file.name+' is now '+outputName+'. The bytes are unchanged, but the confidence is real.';result.classList.add('show');convert.disabled=false});
+  download.addEventListener('click',()=>{if(!file)return;const url=URL.createObjectURL(file);const a=document.createElement('a');a.href=url;a.download=outputName;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+</script>
+</body>
+</html>

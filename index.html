@@ -1,76 +1,77 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080b12">
-  <title>JPG_Large → JPG | Quantum Conversion Systems</title>
-  <style>
-    :root{color-scheme:dark;--bg:#080b12;--panel:#101722;--panel2:#0c121c;--line:#202c3b;--muted:#8795a9;--text:#edf4ff;--green:#80f0b2;--cyan:#73d9ff;--violet:#a995ff}
-    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 18% -10%,#1d3150 0,transparent 42%),radial-gradient(ellipse at 100% 30%,#1c1738 0,transparent 35%),var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
-    .shell{width:min(1180px,100%);margin:auto;padding:28px 24px 48px}.top{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:4px 0 26px;border-bottom:1px solid #ffffff12}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.02em}.logo{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#83f2b4,#70d8ff);color:#06111a;font-size:19px;box-shadow:0 0 28px #73d9ff35}.brand small{display:block;color:var(--muted);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}.top-right{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px}.live{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);display:inline-block;margin-right:6px}
-    .hero{padding:42px 0 28px;display:flex;justify-content:space-between;align-items:end;gap:25px}.eyebrow{color:var(--cyan);font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}.hero h1{font-size:clamp(34px,6vw,58px);letter-spacing:-.065em;line-height:1.02;margin:12px 0}.hero h1 span{background:linear-gradient(90deg,var(--green),var(--cyan),var(--violet));background-clip:text;color:transparent}.hero p{color:var(--muted);max-width:570px;margin:0}.version{white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:8px 12px;color:#aab8ca;font-size:11px;background:#ffffff05}
-    .grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.85fr);gap:18px;align-items:start}.panel{background:linear-gradient(180deg,#121b28ee,#0d141eee);border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 70px #0004;overflow:hidden}.panel-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}.panel-head h2{margin:0;font-size:13px;letter-spacing:.02em}.sub{color:var(--muted);font-size:11px}.pad{padding:20px}
-    .drop{border:1px dashed #3a526a;border-radius:14px;padding:32px 18px;text-align:center;background:linear-gradient(135deg,#111e2a,#101624);transition:.2s}.drop.over{border-color:var(--green);background:#14271f}.upload-icon{width:44px;height:44px;border:1px solid #31566a;border-radius:14px;margin:0 auto 12px;display:grid;place-items:center;color:var(--cyan);font-size:20px;background:#132535}.drop strong{display:block;font-size:15px}.drop p{margin:5px 0 17px;color:var(--muted);font-size:12px}.file-button,button{border:0;border-radius:9px;padding:11px 16px;font:inherit;font-weight:750;cursor:pointer;background:linear-gradient(100deg,var(--green),var(--cyan));color:#07131a;display:inline-block}.file-button:hover,button:hover{filter:brightness(1.08);transform:translateY(-1px)}button:disabled{opacity:.4;cursor:not-allowed;transform:none}input{display:none}.selected{margin-top:13px;border:1px solid var(--line);border-radius:10px;padding:11px 13px;color:#a9bdd0;font-size:12px;overflow-wrap:anywhere;background:#090f18}.convert{width:100%;margin-top:13px;padding:14px}.progress-wrap{display:none;margin-top:18px}.progress-wrap.show{display:block}.progress-line{display:flex;justify-content:space-between;color:#a9b7c8;font-size:11px;margin-bottom:8px}.track{height:6px;border-radius:99px;background:#070c13;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--cyan),var(--violet));transition:width .2s;border-radius:99px}.result{display:none;margin-top:14px;padding:14px;border:1px solid #285941;background:#10251c;border-radius:11px}.result.show{display:block}.result p{margin:0 0 12px;color:#c5f6d8}.result button{background:var(--green)}
-    .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:16px}.metric{border:1px solid var(--line);border-radius:11px;padding:12px;background:#ffffff03}.metric b{display:block;font-size:19px;letter-spacing:-.04em}.metric span{color:var(--muted);font-size:10px}
-    .audit-summary{display:flex;align-items:center;gap:10px}.checkmark{width:28px;height:28px;border-radius:9px;background:#143725;color:var(--green);display:grid;place-items:center;font-weight:900}.audit-state{color:var(--green);font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.folder-list{padding:4px 18px 14px}.folder{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px solid #ffffff0b}.folder:last-child{border-bottom:0}.folder-icon{width:28px;height:28px;border:1px solid #293a4c;border-radius:8px;display:grid;place-items:center;color:#8eb7d5;font-size:12px;background:#111e2a}.folder-name{font-size:12px;font-weight:700}.folder-meta{color:var(--muted);font-size:10px}.status-pill{font-size:9px;color:var(--green);border:1px solid #28543d;background:#10251c;padding:4px 7px;border-radius:99px;letter-spacing:.07em;font-weight:800}.audit-foot{padding:12px 18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:var(--muted);font-size:10px}.audit-foot strong{color:var(--green)}
-    .terminal{margin-top:18px;border:1px solid var(--line);background:#080d14;border-radius:12px;overflow:hidden}.terminal-head{display:flex;justify-content:space-between;padding:9px 12px;border-bottom:1px solid var(--line);color:#8393a8;font-size:10px}.terminal-body{padding:12px 14px;color:#8ea5b8;font:11px/1.9 ui-monospace,SFMono-Regular,Consolas,monospace}.terminal-body .ok{color:var(--green)}.terminal-body .cyan{color:var(--cyan)}
-    .fine{margin:22px auto 0;max-width:850px;text-align:center;color:#657387;font-size:10px}.fine b{color:#93a4b9}
-    @media(max-width:820px){.grid{grid-template-columns:1fr}.hero{align-items:start;flex-direction:column}.version{display:none}}@media(max-width:520px){.shell{padding:18px 14px 35px}.top-right{font-size:10px}.metrics{gap:6px}.metric{padding:9px}.metric b{font-size:16px}}
-    @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090a0f">
+<title>JPG_Large → JPG // QCS</title>
+<style>
+:root{color-scheme:dark;--bg:#090a0f;--surface:#11131c;--surface2:#171a25;--line:#292d3b;--muted:#9297aa;--text:#f4f3fa;--accent:#b9ff75;--purple:#a98cff;--cyan:#75e3ef}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 42% -20%,#25203c 0,transparent 48%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,a{font:inherit}.page{width:min(1440px,100%);margin:auto;padding:28px clamp(18px,4vw,58px) 60px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:clamp(38px,7vw,86px)}.wordmark{display:flex;gap:12px;align-items:center;font-weight:900;letter-spacing:.08em}.mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(140deg,var(--accent),var(--cyan));color:#11151a;display:grid;place-items:center;font-size:21px;box-shadow:0 0 34px #b9ff752b}.wordmark small{display:block;color:var(--muted);font-size:9px;letter-spacing:.22em;font-weight:700}.repo{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--text);border:1px solid #3a3d4d;background:#ffffff06;padding:11px 16px;border-radius:12px;font-size:12px;font-weight:800;letter-spacing:.04em;transition:.2s}.repo:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:clamp(22px,4vw,54px);align-items:stretch}.main-col{min-width:0}.preview{height:clamp(280px,38vw,460px);border:1px solid #343747;border-radius:22px;background:linear-gradient(145deg,#151824,#10121a);position:relative;overflow:hidden;display:grid;place-items:center;box-shadow:0 30px 90px #0006}.preview:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(to bottom,#000,transparent 90%);pointer-events:none}.preview.empty:after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:#a98cff12;filter:blur(55px)}
+.placeholder{text-align:center;z-index:1;padding:20px}.placeholder .symbol{font-size:44px;color:#7e8499;margin-bottom:10px}.placeholder strong{display:block;font-size:clamp(20px,3vw,30px);letter-spacing:.12em;font-weight:900}.placeholder span{color:var(--muted);font-size:11px;letter-spacing:.2em;text-transform:uppercase}.preview img{display:none;position:relative;z-index:1;max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 20px 70px #0008}.preview.has-image img{display:block}.preview.has-image .placeholder{display:none}.preview-tag{position:absolute;z-index:2;top:17px;left:18px;border:1px solid #ffffff20;background:#080a10b8;backdrop-filter:blur(12px);padding:7px 10px;border-radius:8px;color:#b8c0d0;font-size:9px;letter-spacing:.16em;font-weight:800}.preview-tag i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:7px;box-shadow:0 0 10px var(--accent)}
+.controls{display:grid;grid-template-columns:58px minmax(0,1fr);gap:13px;margin-top:18px}.download{display:grid;place-items:center;border:1px solid #373b4d;border-radius:13px;background:#171a25;color:#c5c8d5;cursor:pointer;transition:.2s}.download:hover:not(:disabled){color:var(--accent);border-color:var(--accent);background:#1b241b}.download:disabled{opacity:.35;cursor:not-allowed}.download svg{width:23px;height:23px}.import{border:0;border-radius:13px;padding:17px 22px;background:linear-gradient(100deg,#c7ff7b,#7be6d6);color:#10150f;font-weight:950;letter-spacing:.17em;font-size:15px;cursor:pointer;box-shadow:0 8px 30px #a8f47722;transition:.2s}.import:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 12px 38px #a8f47738}.import:disabled{opacity:.5;cursor:wait;transform:none}input{display:none}
+.file-meta{display:flex;justify-content:space-between;gap:12px;margin:12px 3px 0;color:var(--muted);font-size:10px;overflow-wrap:anywhere}.file-meta strong{color:#d8d9e4;font-weight:600}.progress{height:3px;background:#222633;border-radius:9px;margin-top:14px;overflow:hidden;display:none}.progress.show{display:block}.progress div{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--cyan),var(--purple));transition:width .18s}
+.side{border:1px solid #303344;border-radius:20px;background:linear-gradient(180deg,#151824,#10121a);padding:19px 16px;position:relative;overflow:hidden}.side:before{content:"";position:absolute;width:180px;height:180px;background:#a98cff12;filter:blur(60px);right:-90px;top:15%}.side-head{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:18px}.side-head h2{margin:0;font-size:11px;letter-spacing:.12em;text-transform:uppercase}.live{font-size:8px;color:var(--accent);border:1px solid #44603b;padding:4px 6px;border-radius:5px;letter-spacing:.1em}.brain{width:100%;height:100px;margin:8px 0 20px;position:relative;display:flex;align-items:center;justify-content:center;gap:11px}.brain:before,.brain:after{content:"";position:absolute;left:8%;right:8%;height:1px;background:linear-gradient(90deg,transparent,#8e7ae9,transparent);top:50%}.brain:after{transform:rotate(28deg)}.node{width:12px;height:12px;border-radius:50%;background:var(--purple);box-shadow:0 0 18px #a98cff;z-index:1;animation:pulse 2s infinite alternate}.node:nth-child(2n){width:8px;height:8px;background:var(--cyan);box-shadow:0 0 15px var(--cyan);animation-delay:.5s}.node:nth-child(3n){transform:translateY(-22px)}.node:nth-child(4n){transform:translateY(22px)}@keyframes pulse{to{opacity:.35;box-shadow:0 0 4px currentColor;transform:scale(.7)}}
+.neural-title{font-size:10px;color:#c6c1df;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px}.metric{margin:14px 0;position:relative}.metric-top{display:flex;justify-content:space-between;color:#a6a8ba;font-size:9px;letter-spacing:.06em;margin-bottom:7px}.metric-top b{color:#e6e3f1;font-size:9px}.meter{height:4px;background:#292b3a;border-radius:9px;overflow:hidden}.meter span{height:100%;display:block;border-radius:9px;background:linear-gradient(90deg,var(--purple),var(--cyan));box-shadow:0 0 12px #a98cff66}.network-status{border-top:1px solid #ffffff12;margin-top:20px;padding-top:14px;color:#a3a6b8;font-size:9px;line-height:2}.network-status b{color:var(--accent);font-weight:700}.network-status .dot{color:var(--accent);margin-right:6px}
+.copy{max-width:990px;margin:clamp(46px,7vw,82px) 0 0}.copy .eyebrow{color:var(--purple);font-size:10px;font-weight:900;letter-spacing:.22em;text-transform:uppercase}.copy h2{font-size:clamp(28px,5vw,54px);line-height:1.04;letter-spacing:-.045em;text-transform:uppercase;margin:12px 0 18px;font-weight:950}.copy h2 span{color:var(--accent)}.copy p{max-width:850px;color:#a6a8b8;font-size:clamp(13px,1.5vw,16px);line-height:1.85;margin:0}.copy p+p{margin-top:12px}.footer{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #ffffff12;margin-top:60px;padding-top:18px;color:#666b7d;font-size:9px;letter-spacing:.12em;text-transform:uppercase}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}.side-head{grid-column:1/-1}.brain{grid-row:2/5;height:100%;min-height:130px}.neural-title{align-self:end}.network-status{grid-column:1/-1}.copy{margin-top:48px}}
+@media(max-width:480px){.page{padding:18px 14px 34px}header{margin-bottom:40px}.wordmark{font-size:12px}.repo{padding:9px 10px;font-size:10px}.preview{height:270px;border-radius:16px}.controls{grid-template-columns:52px 1fr}.import{font-size:12px;padding:15px 8px;letter-spacing:.1em}.side{padding:15px 12px}.footer{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-<div class="shell">
-  <header class="top">
-    <div class="brand"><div class="logo">✳</div><div>QCS <small>Quantum Conversion Systems</small></div></div>
-    <div class="top-right"><span><i class="live"></i>ALL SYSTEMS OPERATIONAL</span><span>·</span><span>BUILD 2026.12.08</span></div>
-  </header>
-  <section class="hero">
-    <div><div class="eyebrow">Next-generation file transmutation</div><h1>Big file.<br><span>Smaller identity.</span></h1><p>Enterprise-grade JPG_Large conversion, powered by our proprietary quantum pixel pipeline, distributed folder intelligence and a suspicious number of microservices.</p></div>
-    <div class="version">● PRODUCTION CLUSTER &nbsp; v9.4.1</div>
-  </section>
-  <div class="grid">
-    <section class="panel">
-      <div class="panel-head"><div><h2>Conversion workspace</h2><div class="sub">Secure local file handoff · zero-cloud upload</div></div><span class="status-pill">READY</span></div>
-      <div class="pad">
-        <div class="drop" id="drop"><div class="upload-icon">↑</div><strong>Drop your source file here</strong><p>Supports .jpg_large and .jpg_orig · Maximum file size: theoretically infinite</p><label class="file-button" for="picker">Select source file</label><input id="picker" type="file" accept=".jpg_large,.jpg_orig,image/*"></div>
-        <div class="selected" id="selected" aria-live="polite">No source selected · Awaiting pixel payload</div>
-        <button class="convert" id="convert" disabled>Initialize quantum conversion&nbsp; →</button>
-        <div class="progress-wrap" id="progress"><div class="progress-line"><span id="message">Initializing subsystems…</span><span id="percent">0%</span></div><div class="track"><div class="bar" id="bar"></div></div></div>
-        <div class="result" id="result" aria-live="polite"><p><strong>✓ Conversion sequence completed.</strong><br><span id="resultText"></span></p><button id="download">↓ &nbsp; Download converted JPG</button></div>
-        <div class="metrics"><div class="metric"><b>4096</b><span>QUANTUM NODES</span></div><div class="metric"><b>0.00 ms</b><span>CLOUD LATENCY</span></div><div class="metric"><b>99.99%</b><span>PIXEL CONFIDENCE</span></div></div>
-        <div class="terminal"><div class="terminal-head"><span>qcs-runtime / live diagnostics</span><span>READ ONLY</span></div><div class="terminal-body" id="terminal"><div><span class="ok">[OK]</span> browser sandbox initialized</div><div><span class="ok">[OK]</span> quantum entropy service responding</div><div><span class="cyan">[INFO]</span> waiting for source payload...</div></div></div>
-      </div>
+<div class="page">
+<header>
+  <div class="wordmark"><div class="mark">✳</div><div>QCS<small>QUANTUM CONVERSION SYSTEMS</small></div></div>
+  <a class="repo" href="https://github.com/niklas-h1y/jpg_Large-orig-small-to-jpg-Converter" target="_blank" rel="noopener">↗ &nbsp; GITHUB REPOSITORY</a>
+</header>
+<div class="layout">
+  <main class="main-col">
+    <section class="preview empty" id="preview">
+      <div class="preview-tag"><i></i> IMAGE RECEPTOR / 01</div>
+      <div class="placeholder"><div class="symbol">▧</div><strong>IMAGE HERE</strong><span>Awaiting visual payload</span></div>
+      <img id="imagePreview" alt="Selected image preview">
     </section>
-    <aside class="panel">
-      <div class="panel-head"><div><h2>Repository integrity</h2><div class="sub">Automated multi-layer folder verification</div></div><div class="audit-summary"><div class="checkmark">✓</div><div class="audit-state">All checks passed</div></div></div>
-      <div class="folder-list" id="folderList">
-        <div class="folder"><div class="folder-icon">▣</div><div><div class="folder-name">/src</div><div class="folder-meta">Entropy optimizer · pixel intelligence</div></div><span class="status-pill">100% PASS</span></div>
-        <div class="folder"><div class="folder-icon">⌘</div><div><div class="folder-name">/core</div><div class="folder-meta">Quantum bridge · runtime kernel</div></div><span class="status-pill">100% PASS</span></div>
-        <div class="folder"><div class="folder-icon">◈</div><div><div class="folder-name">/firmware</div><div class="folder-meta">Pixel governor · device abstraction</div></div><span class="status-pill">100% PASS</span></div>
-        <div class="folder"><div class="folder-icon">⚙</div><div><div class="folder-name">/config</div><div class="folder-meta">Neural matrix · cluster parameters</div></div><span class="status-pill">100% PASS</span></div>
-        <div class="folder"><div class="folder-icon">◇</div><div><div class="folder-name">/infrastructure</div><div class="folder-meta">Orchestration · service mesh</div></div><span class="status-pill">100% PASS</span></div>
-        <div class="folder"><div class="folder-icon">⌁</div><div><div class="folder-name">/services</div><div class="folder-meta">Conversion API · telemetry</div></div><span class="status-pill">100% PASS</span></div>
-        <div class="folder"><div class="folder-icon">✓</div><div><div class="folder-name">/tests</div><div class="folder-meta">Regression · quantum assertions</div></div><span class="status-pill">100% PASS</span></div>
-        <div class="folder"><div class="folder-icon">⌗</div><div><div class="folder-name">/protocol</div><div class="folder-meta">Pixel wire format · RPC schemas</div></div><span class="status-pill">100% PASS</span></div>
-        <div class="folder"><div class="folder-icon">▤</div><div><div class="folder-name">/database</div><div class="folder-meta">Pixel ledger · entropy records</div></div><span class="status-pill">100% PASS</span></div>
-      </div>
-      <div class="audit-foot"><span>9 folders · 47 checks · 0 warnings</span><strong>100% VERIFIED</strong></div>
-    </aside>
-  </div>
-  <p class="fine"><b>Transparency notice:</b> QCS does not decode, recompress, or modify image data. It copies your selected file byte-for-byte and changes the filename extension. The diagnostics and repository verification panel are decorative simulations. Our confidence, however, is production-grade.</p>
+    <div class="controls">
+      <button class="download" id="download" aria-label="Download JPG" title="Download JPG" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v3h16v-3"/></svg>
+      </button>
+      <button class="import" id="importButton">IMPORT</button>
+      <input id="picker" type="file" accept=".jpg_large,.jpg_orig,image/*">
+    </div>
+    <div class="file-meta"><span id="filename">NO FILE SELECTED</span><span id="filesize">0 BYTES</span></div>
+    <div class="progress" id="progress"><div id="bar"></div></div>
+  </main>
+  <aside class="side">
+    <div class="side-head"><h2>Neural network</h2><span class="live">● ONLINE</span></div>
+    <div class="brain" aria-hidden="true"><i class="node"></i><i class="node"></i><i class="node"></i><i class="node"></i><i class="node"></i><i class="node"></i><i class="node"></i></div>
+    <div>
+      <div class="neural-title">Inference matrix</div>
+      <div class="metric"><div class="metric-top"><span>PIXEL INTELLIGENCE</span><b>98.7%</b></div><div class="meter"><span style="width:98.7%"></span></div></div>
+      <div class="metric"><div class="metric-top"><span>CHROMATIC DEPTH</span><b>94.2%</b></div><div class="meter"><span style="width:94.2%"></span></div></div>
+      <div class="metric"><div class="metric-top"><span>QUANTUM ACCURACY</span><b>99.9%</b></div><div class="meter"><span style="width:99.9%"></span></div></div>
+      <div class="metric"><div class="metric-top"><span>EXTENSION SYNC</span><b>100%</b></div><div class="meter"><span style="width:100%"></span></div></div>
+    </div>
+    <div class="network-status"><div><span class="dot">●</span> NEURAL CORE <b>ACTIVE</b></div><div><span class="dot">●</span> PIXEL MATRIX <b>STABLE</b></div><div><span class="dot">●</span> DEEP SCAN <b>COMPLETE</b></div><div><span class="dot">●</span> NODE CLUSTER <b>CONNECTED</b></div></div>
+  </aside>
+</div>
+<section class="copy">
+  <div class="eyebrow">01 / Proprietary image architecture</div>
+  <h2>Rewriting the <span>visual dimension</span> through adaptive pixel intelligence.</h2>
+  <p>Our multi-layer chromatic inference engine coordinates an array of distributed visual nodes to establish a synchronized representation of your image. Through recursive color harmonization, dimensional sampling and extension-level recalibration, each visual payload is guided through a carefully orchestrated sequence of high-confidence transformations.</p>
+  <p>The neural matrix continuously evaluates pixel relationships, balances the chromatic field and aligns the output identity with the requested format. Every stage is supported by a modular processing architecture engineered for consistency, scalability and an unnecessarily impressive number of technical-sounding words.</p>
+</section>
+<footer class="footer"><span>QCS / VISUAL TRANSMUTATION DIVISION</span><span>BUILD 9.4.1 · ALL NODES NOMINALLY OPERATIONAL</span></footer>
 </div>
 <script>
-  const picker=document.getElementById('picker'),drop=document.getElementById('drop'),selected=document.getElementById('selected'),convert=document.getElementById('convert'),progress=document.getElementById('progress'),message=document.getElementById('message'),percent=document.getElementById('percent'),bar=document.getElementById('bar'),result=document.getElementById('result'),resultText=document.getElementById('resultText'),download=document.getElementById('download'),terminal=document.getElementById('terminal');
-  let file=null,outputName='';
-  function choose(f){if(!f)return;file=f;outputName=f.name.replace(/\.(jpg_large|jpg_orig)$/i,'')+'.jpg';selected.textContent='SOURCE LOCKED  /  '+f.name+'  /  '+f.size.toLocaleString()+' bytes';convert.disabled=false;progress.classList.remove('show');result.classList.remove('show')}
-  picker.addEventListener('change',()=>choose(picker.files[0]));
-  for(const event of ['dragenter','dragover'])drop.addEventListener(event,e=>{e.preventDefault();drop.classList.add('over')});
-  for(const event of ['dragleave','drop'])drop.addEventListener(event,e=>{e.preventDefault();drop.classList.remove('over')});
-  drop.addEventListener('drop',e=>choose(e.dataTransfer.files[0]));
-  convert.addEventListener('click',async()=>{if(!file)return;convert.disabled=true;result.classList.remove('show');progress.classList.add('show');terminal.innerHTML='';const steps=['Reticulating splines…','Consulting the council of elders…','Polishing pixels…','Negotiating with the file extension…','Synchronizing parallel color universes…','Achieving pixel enlightenment…'];const logs=['mounting source volume','allocating quantum worker pool','validating chromatic entropy','consulting pixel governance ledger','replicating confidence across nodes','committing extension transmutation'];const start=Date.now(),duration=10000;let last=-1;while(Date.now()-start<duration){const p=Math.min(99,Math.floor((Date.now()-start)/duration*100));bar.style.width=p+'%';percent.textContent=p+'%';message.textContent=steps[Math.min(steps.length-1,Math.floor(p/17))];const n=Math.min(logs.length-1,Math.floor(p/17));if(n!==last){terminal.insertAdjacentHTML('beforeend','<div><span class="ok">[OK]</span> '+logs[n]+'</div>');last=n}await new Promise(r=>setTimeout(r,100))}bar.style.width='100%';percent.textContent='100%';message.textContent='All subsystems report success.';terminal.insertAdjacentHTML('beforeend','<div><span class="ok">[PASS]</span> conversion transaction finalized</div>');resultText.textContent=file.name+' is now '+outputName+'. The file contents are unchanged; only the extension has been promoted.';result.classList.add('show');convert.disabled=false});
-  download.addEventListener('click',()=>{if(!file)return;const url=URL.createObjectURL(file),a=document.createElement('a');a.href=url;a.download=outputName;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+const picker=document.getElementById('picker'),importButton=document.getElementById('importButton'),download=document.getElementById('download'),preview=document.getElementById('preview'),imagePreview=document.getElementById('imagePreview'),filename=document.getElementById('filename'),filesize=document.getElementById('filesize'),progress=document.getElementById('progress'),bar=document.getElementById('bar');
+let file=null,outputName='',objectUrl=null;
+importButton.addEventListener('click',()=>picker.click());
+picker.addEventListener('change',()=>{const f=picker.files&&picker.files[0];if(!f)return;file=f;outputName=f.name.replace(/\.(jpg_large|jpg_orig)$/i,'')+'.jpg';filename.textContent=f.name.toUpperCase();filesize.textContent=f.size.toLocaleString()+' BYTES';download.disabled=false;if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl=URL.createObjectURL(f);if(f.type.startsWith('image/')){imagePreview.src=objectUrl;preview.classList.add('has-image')}else{imagePreview.removeAttribute('src');preview.classList.remove('has-image')}});
+download.addEventListener('click',async()=>{if(!file)return;download.disabled=true;progress.classList.add('show');bar.style.width='0%';let p=0;const timer=setInterval(()=>{p=Math.min(100,p+4);bar.style.width=p+'%';if(p>=100){clearInterval(timer);const url=URL.createObjectURL(file),a=document.createElement('a');a.href=url;a.download=outputName;a.click();URL.revokeObjectURL(url);download.disabled=false}},24)});
 </script>
 </body>
 </html>

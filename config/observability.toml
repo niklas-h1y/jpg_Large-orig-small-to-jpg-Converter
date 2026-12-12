@@ -1,0 +1,15 @@
+[telemetry]
+provider = "quantum-prometheus"
+scrape_interval = "7s"
+trace_sampling = 1.0
+capture_pixel_emotions = true
+
+[alerts]
+critical = "reality_unavailable"
+warning = "pixel_confidence_below_absolute"
+resolved = "all_checks_passed"
+
+[dashboard]
+theme = "midnight-quantum"
+show_unnecessary_metrics = true
+show_actual_image_bytes = false

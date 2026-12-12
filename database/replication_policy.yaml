@@ -1,0 +1,15 @@
+apiVersion: database.qcs.internal/v1
+kind: PixelLedgerReplication
+metadata:
+  name: multi-universe-ledger
+spec:
+  consistency: eventual-but-confident
+  replicas: 7
+  quorum: 5
+  conflictResolution: choose-the-most-jpeg
+  backup:
+    schedule: "*/7 * * * *"
+    retention: 9001d
+  disasterRecovery:
+    restorePointObjective: 0s
+    restoreReality: false

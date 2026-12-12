@@ -8,14 +8,14 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{color-scheme:dark;--bg:#0b0f19;--panel:#131a2a;--border:#26324d;--text:#e2e8f0;--muted:#94a3b8;--lime:#bef264;--cyan:#38bdf8;--violet:#a78bfa}
-body{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 18% 0%,#1b2844 0,transparent 42%),var(--bg);color:var(--text);min-height:100vh;padding:clamp(16px,3vw,42px);display:flex;justify-content:center;align-items:center}
-.grid{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:1.25rem;max-width:1080px;width:100%;margin:auto}
-.left-col,.right-col{display:flex;flex-direction:column;gap:1.25rem;min-width:0}
-.box{background:linear-gradient(145deg,#151e31,#111827);border:1px solid var(--border);border-radius:18px;padding:1.25rem;box-shadow:0 18px 55px #0003}
-.image-box{min-height:clamp(270px,34vw,390px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;isolation:isolate}
+body{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 18% 0%,#1b2844 0,transparent 42%),var(--bg);color:var(--text);height:100vh;height:100svh;min-height:0;padding:clamp(10px,1.8vh,22px) clamp(12px,2vw,28px);display:flex;justify-content:center;align-items:center;overflow:hidden}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:clamp(10px,1.5vw,20px);width:min(1160px,100%);height:100%;min-height:0;margin:auto}
+.left-col,.right-col{display:flex;flex-direction:column;gap:clamp(9px,1.4vh,16px);min-width:0;min-height:0;height:100%}.left-col .image-box{flex:1;min-height:0}.left-col .controls-row{flex:0 0 auto}.left-col .lore-box{flex:0 0 auto}
+.box{background:linear-gradient(145deg,#151e31,#111827);border:1px solid var(--border);border-radius:16px;padding:clamp(10px,1.5vw,18px);box-shadow:0 18px 55px #0003}
+.image-box{min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;isolation:isolate}
 .image-box:before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(#000,transparent 92%)}
 .image-box.dragging{border-color:var(--lime);box-shadow:0 0 0 3px #bef26422,0 18px 55px #0003}
-.image-box img{max-width:100%;max-height:340px;object-fit:contain;border-radius:10px;display:none;box-shadow:0 12px 38px #0008}
+.image-box img{max-width:100%;max-height:calc(100% - 34px);object-fit:contain;border-radius:10px;display:none;box-shadow:0 12px 38px #0008}
 .placeholder{color:#71829e;font-weight:850;letter-spacing:.1em;text-transform:uppercase;line-height:1.8}
 .placeholder small{font-weight:400;font-size:.72rem;letter-spacing:.03em;color:#64748b}
 .status-pill{margin-top:.85rem;font-size:.78rem;color:var(--lime);display:none}
@@ -25,25 +25,25 @@ body{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",san
 .download-btn{width:84px;min-height:76px;border-radius:17px;background:#1e293b;border:1px solid #334155;color:#64748b;display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;font-size:.68rem;font-weight:800;letter-spacing:.08em;gap:5px;pointer-events:none;transition:.2s}
 .download-btn.ready{background:#2dd4bf;border-color:#5eead4;color:#042f2e;pointer-events:auto;cursor:pointer;box-shadow:0 8px 26px #2dd4bf22}
 .download-btn.ready:hover{transform:translateY(-2px);filter:brightness(1.08)}
-.import-btn{flex:1;border-radius:999px;background:linear-gradient(100deg,#bef264,#a3e635);color:#1a2e05;border:0;font-size:clamp(1.35rem,3vw,1.8rem);font-weight:950;letter-spacing:.12em;cursor:pointer;padding:1rem 2rem;box-shadow:0 8px 28px #bef26420;transition:transform .15s,filter .2s}
+.import-btn{flex:1;min-height:58px;border-radius:999px;background:linear-gradient(100deg,#bef264,#a3e635);color:#1a2e05;border:0;font-size:clamp(1.35rem,3vw,1.8rem);font-weight:950;letter-spacing:.12em;cursor:pointer;padding:1rem 2rem;box-shadow:0 8px 28px #bef26420;transition:transform .15s,filter .2s}
 .import-btn:hover{filter:brightness(1.08);transform:translateY(-2px)}
 .import-btn:active{transform:scale(.985)}
 #fileInput{display:none}
 .lore-box h3{font-size:.82rem;text-transform:uppercase;letter-spacing:.1em;color:var(--cyan);margin-bottom:.65rem}
 .lore-box p{font-size:.88rem;line-height:1.7;color:var(--muted)}
 .lore-box code{color:#c4b5fd;background:#a78bfa12;padding:1px 4px;border-radius:4px}
-.github-btn{display:flex;align-items:center;justify-content:center;text-align:center;min-height:76px;background:#1e293b;border:1px solid #38bdf8;color:#f8fafc;text-decoration:none;font-weight:900;font-size:.82rem;letter-spacing:.09em;padding:1rem .75rem;border-radius:16px;transition:.2s;box-shadow:0 10px 30px #0003}
+.github-btn{display:flex;align-items:center;justify-content:center;text-align:center;min-height:58px;flex:0 0 auto;background:#1e293b;border:1px solid #38bdf8;color:#f8fafc;text-decoration:none;font-weight:900;font-size:.82rem;letter-spacing:.09em;padding:1rem .75rem;border-radius:16px;transition:.2s;box-shadow:0 10px 30px #0003}
 .github-btn:hover{background:#26354d;border-color:#7dd3fc;transform:translateY(-2px)}
-.nn-box{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-height:520px;padding:1.3rem 1rem;background:linear-gradient(180deg,#171e31,#111827)}
+.nn-box{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-height:0;padding:clamp(10px,1.5vw,18px) 10px;background:linear-gradient(180deg,#171e31,#111827)}
 .nn-title{font-size:.76rem;font-weight:900;text-transform:uppercase;letter-spacing:.12em;color:var(--violet);text-align:center;line-height:1.6}
 .nn-subtitle{font: .58rem ui-monospace,monospace;color:#64748b;letter-spacing:.16em;margin-top:4px}
-svg.nn-svg{width:100%;height:330px;overflow:visible}
+svg.nn-svg{width:100%;height:auto;flex:1;min-height:0;max-height:calc(100% - 100px);overflow:visible}
 .nn-stat{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.66rem;color:#8290a8;text-align:center;line-height:1.8}
 .nn-stat strong{color:var(--lime);font-weight:700}
 .nn-legend{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:10px;font: .56rem ui-monospace,monospace;color:#718096}
 .nn-legend i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:4px;background:var(--violet)}
 .nn-legend span:last-child i{background:var(--lime)}
-@media(max-width:720px){body{align-items:flex-start;padding:16px}.grid{grid-template-columns:1fr;max-width:560px}.nn-box{min-height:370px}.nn-svg{max-width:260px}.right-col{display:grid;grid-template-columns:1fr}.image-box{min-height:260px}}
+@media(max-width:720px){body{padding:10px}.grid{grid-template-columns:minmax(0,1fr) 175px;gap:9px}.left-col,.right-col{gap:9px}.box{padding:10px}.lore-box h3{font-size:.68rem;margin-bottom:.35rem}.lore-box p{font-size:.72rem;line-height:1.45}.nn-box{min-height:0}.nn-title{font-size:.68rem}.nn-subtitle{font-size:.48rem;letter-spacing:.08em}.github-btn{min-height:54px;font-size:.68rem}.controls-row{gap:8px}.download-btn{width:58px;min-height:52px}.import-btn{min-height:52px;padding:.65rem .5rem;font-size:1.15rem}.status-pill{font-size:.68rem}.preview-label{left:10px;top:10px}}@media(max-width:520px){.grid{grid-template-columns:minmax(0,1fr) 132px;gap:7px}.left-col,.right-col{gap:7px}.lore-box p{font-size:.65rem;line-height:1.38}.lore-box h3{font-size:.61rem}.nn-legend{font-size:.46rem;gap:5px}.nn-stat{font-size:.55rem}.nn-subtitle{font-size:.42rem}.github-btn{font-size:.58rem;padding:.5rem}.import-btn{font-size:.95rem;letter-spacing:.06em}.download-btn{width:48px}.placeholder{font-size:.75rem}.placeholder small{font-size:.58rem}}@media(max-height:620px){.lore-box p{font-size:.68rem;line-height:1.38}.lore-box h3{font-size:.68rem}.controls-row .import-btn{min-height:46px}.download-btn{min-height:46px}.github-btn{min-height:48px}.nn-subtitle{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
